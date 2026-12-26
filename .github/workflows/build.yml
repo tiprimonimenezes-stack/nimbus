@@ -1,4 +1,3 @@
-
 name: Build Nimbus
 
 on:
@@ -24,11 +23,11 @@ jobs:
       - name: Unpack and build
         run: |
           unzip -o nimbus-source.zip -d work
-          cd work/nimbus-source/nimbus
+          cd work/nimbus
           gradle build --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: nimbus-jar
-          path: work/nimbus-source/nimbus/build/libs/*.jar
+          path: work/nimbus/build/libs/*.jar
           if-no-files-found: error
